@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Joystick Demo</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:50px;
+}
+
+#joystick{
+    width:200px;
+    height:200px;
+    background:#ddd;
+    border-radius:50%;
+    position:relative;
+    margin:auto;
+}
+
+#stick{
+    width:60px;
+    height:60px;
+    background:#666;
+    border-radius:50%;
+    position:absolute;
+    left:70px;
+    top:70px;
+    cursor:pointer;
+}
+
+#info{
+    margin-top:20px;
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Joystick Test</h1>
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<div id="info">
+    X: 0 Y: 0
+</div>
+
+<script>
+const joystick = document.getElementById("joystick");
+const stick = document.getElementById("stick");
+const info = document.getElementById("info");
+
+let dragging = false;
+
+stick.addEventListener("mousedown", () => {
+    dragging = true;
+});
+
+document.addEventListener("mouseup", () => {
+    dragging = false;
+    stick.style.left = "70px";
+    stick.style.top = "70px";
+    info.innerHTML = "X: 0 Y: 0";
+});
+
+document.addEventListener("mousemove", (e) => {
+    if(!dragging) return;
+
+    const rect = joystick.getBoundingClientRect();
+
+    let x = e.clientX - rect.left - 30;
+    let y = e.clientY - rect.top - 30;
+
+    x = Math.max(0, Math.min(140, x));
+    y = Math.max(0, Math.min(140, y));
+
+    stick.style.left = x + "px";
+    stick.style.top = y + "px";
+
+    info.innerHTML =
+        `X: ${Math.round(x-70)} Y: ${Math.round(70-y)}`;
+});
+</script>
+
+</body>
+</html>
